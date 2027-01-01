@@ -1,10 +1,26 @@
 {
   "name": "@mxsh/minipick",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "boundaries": "sh platform/tool-build/boundaries.sh",
-    "check": "test -z \"$(gofmt -l apps libs platform)\" && pnpm boundaries && go vet ./... && go test ./... && pnpm build",
-    "build": "mkdir -p dist && go build -trimpath -o dist/minipick ./apps/minipick && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -ldflags='-s -w' -o dist/minipick-arm ./apps/minipick",
-    "image": "pnpm check && go run ./platform/tool-build"
-  }
+    "check": "test -z \"$(gofmt -l apps/minipick libs platform)\" && pnpm boundaries && pnpm lint && go test ./... && pnpm build && pnpm run docs",
+    "build": "mkdir -p dist && go build -trimpath -ldflags=\"-X main.version=$npm_package_version\" -o dist/minipick ./apps/minipick && CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -trimpath -ldflags=\"-s -w -X main.version=$npm_package_version\" -o dist/minipick-arm ./apps/minipick && gzip -n -9 -c dist/minipick-arm > dist/minipick-arm.gz",
+    "image": "pnpm check && go run ./platform/tool-build",
+    "prepare": "lefthook install",
+    "commitlint": "commitlint",
+    "lint": "pnpm run format --check && go vet ./... && shellcheck apps/minipick/*.sh platform/tool-build/*.sh && knip",
+    "format": "oxfmt package.json apps/docs/package.json apps/minipick/config.json knip.json lefthook.yml .github/workflows apps/docs/astro.config.mjs apps/docs/src/brand.css",
+    "docs": "mkdir -p apps/docs/public && cp apps/minipick/icon.png apps/docs/public/icon.png && pnpm --filter @mxsh/minipick-docs check && pnpm --filter @mxsh/minipick-docs build && python3 platform/tool-build/links.py",
+    "gallery": "mkdir -p .scratch/frames && MINIPICK_FRAMES=\"$PWD/.scratch/frames\" go test -count=1 ./apps/minipick && uv run --no-project --with pillow python platform/tool-build/gallery.py",
+    "pack": "pnpm check && go run ./platform/tool-build && PROFILE=lite go run ./platform/tool-build && PROFILE=pocket go run ./platform/tool-build && sh platform/tool-build/verify.sh"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "knip": "^6.59.0",
+    "lefthook": "^2.3.3",
+    "oxfmt": "^0.85.0"
+  },
+  "packageManager": "pnpm@12.31.0"
 }

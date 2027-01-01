@@ -46,7 +46,7 @@ func TestInvalidImage(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer root.Close()
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("not an image")) }))
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write([]byte("not an image")) }))
 	defer srv.Close()
 	c := Covers{Root: root, Base: srv.URL, Client: srv.Client()}
 	if c.Fetch(domain.Game{Folder: "GB", Title: "test"}) == nil {

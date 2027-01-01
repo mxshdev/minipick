@@ -1,32 +1,61 @@
-# MiniPick
+<p align="center"><img width="100%" alt="MiniPick · Less scrolling. More playing." src="docs/banner.png"></p>
 
-An experimental Miyoo Mini Plus SD distribution based on [RedOnion 4.6.1](https://github.com/Amiga500/Onion/releases/tag/RedOnion-v4.6.1-20261223-1d70a6f8). Build it locally. The project adds a native library scanner and cover downloader, a desktop companion and a smaller theme profile. MiniPick has not been boot-tested on hardware.
+<h1 align="center">MiniPick for Miyoo Mini Plus</h1>
+<p align="center"><strong>One shelf for your games. A way back to RedOnion whenever you want.</strong></p>
+<p align="center"><a href="docs/install-ru.md">Установка</a> · <a href="#start-here">Quick start</a> · <a href="docs/catalog.md">Systems and cores</a> · <a href="apps/os/">System source</a> · <a href="apps/docs/src/content/docs">Guides</a></p>
 
-[Установка на русском](docs/install-ru.md) · [Package catalog](docs/catalog.md) · [Firmware survey](docs/firmware.md) · [Requests](docs/requests.md) · [Architecture](docs/architecture.md)
+**v0.2.0 · Experimental.** MiniPick OS is a [RedOnion 4.6.1 distribution](apps/os/) with a native 640 × 480 home screen. **Choose Lite for a new card.** It includes the same emulator packages as Full and saves about 60 MiB in the installer. The ARM build and installer have host tests. First boot, game handoff, controls and networking still need a physical Mini Plus. Keep your working card.
 
-## Build
+## A look around
 
-Use macOS or Linux with Go 1.25+, Node 24, pnpm 10, curl and unzip. No npm or Go dependencies to install.
+Host-rendered views from the launcher's drawing commands, using fictional games. Text rasterization may differ on the handheld.
+
+| Library | Saved | Recent |
+| --- | --- | --- |
+| ![Library in Mint](docs/screens/library.png) | ![Saved in Dusk](docs/screens/saved.png) | ![Recent in Ice](docs/screens/recent.png) |
+| **Tools** | **Large type** | **Search** |
+| ![Tools](docs/screens/tools.png) | ![Five-row layout](docs/screens/large.png) | ![Filtered results](docs/screens/search.png) |
+
+## Start here
+
+| You have | Build | What happens |
+| --- | --- | --- |
+| RedOnion 4.6.1 | **Pocket** · ~3.3 MiB | Installs as an app and keeps your home screen |
+| A spare card | **Lite** · ~420 MiB | Starts MiniPick after setup with Silky |
+| A spare card and a love of themes | **Full** · ~480 MiB | Adds all 19 optional theme archives |
+
+Build locally on macOS or Linux following the [toolchain guide](apps/docs/src/content/docs/development.md). ZIPs contain third-party software and are not published here.
 
 ```sh
-pnpm image
-PROFILE=lite pnpm image
+pnpm install --frozen-lockfile
+pnpm run pack
 ```
 
-The build verifies the SHA-256 of the upstream archive and Mozilla CA bundle before use. Full includes all 20 theme entries. Lite keeps Silky and skips 19 optional theme archives. Both include the same stock RedOnion packages. The installer never needs an internal firmware image.
+- **Pocket** — back up your card. Extract dist/MiniPick-pocket.zip at its root, then open Apps → MiniPick. Home integration needs a fresh build.
+- **Lite or Full** — use a new, empty FAT32 card with MBR. Extract one ZIP including .tmp_update. The [installer](platform/tool-build/install.sh) refuses nonempty destinations. Never install over a working card.
+- **After setup** — enable your systems in Package Manager, supply your own games and required BIOS, then test one in-game save. Press Menu for Open MainUI. Switch cards with the power off to roll back.
 
-## First boot
+## On the handheld
 
-1. Keep the original card intact. Back up games, BIOS, saves, states, screenshots and themes. DraStic data can live under Emu/NDS.
-2. Use a **different empty FAT32 card with MBR**. Confirm its mount point. The helper checks for existing files. Check the format yourself.
-3. From the project root run `sh platform/tool-build/install.sh dist/MiniPick.zip /Volumes/MIYOO` with your actual card path. Alternatively extract the ZIP directly to the root, including hidden .tmp_update. Never merge this installer into another OS.
-4. Eject safely. Boot with a charged battery and allow setup to finish. If the firmware check fails, stop and check [upstream instructions](https://github.com/Amiga500/Onion#installation). Select only the systems you play, Search, Backup, ThemeSwitcher and SD Card Doctor in Package Manager.
-5. Shut down and transfer your own games and required BIOS. Use the [folder list](docs/catalog.md). Refresh ROMs from the console. Verify saves in one game before migrating the rest.
-6. For rollback power off and insert the original card. Upstream OTA may change compatibility. Keep a backup before updates.
+| Control | What it does |
+| --- | --- |
+| Left / right · L / R | Switch tabs · jump six rows |
+| A · X · Y | Play · favorite by path · find by name or path |
+| Start | Shuffle, filter, change colors, manage systems, back up saves |
+| Select | Host or open the RetroArch lobby for supported systems |
+| B · Menu | Clear filters or go back · return to RedOnion |
+
+**[Send a game](apps/docs/src/content/docs/transfer.md)** from a phone on the same trusted Wi-Fi. Start → Receive games opens a temporary HTTP address. Anyone with the address can send supported cartridge files for up to ten minutes. Close it to refresh your library.
+
+**[Updates](apps/docs/src/content/docs/updates.md)** check GitHub once a day on connected launches and ask before replacing the launcher. No public update is available yet. The [comparison](apps/docs/src/content/docs/compare.md) separates launcher downloads from full OS installs.
+
+**[Online play](apps/docs/src/content/docs/online.md)** uses RedOnion profiles and RetroArch's existing Netplay. Test with matching game and core versions. No new relay infrastructure is required by the launcher.
+
+**[Move your settings](apps/docs/src/content/docs/transfer.md)** with Start → Transfer settings. Export a profile to the card or send it over Wi-Fi. Review favorites and recent counts on the handheld before applying.
 
 ## Covers
 
-Open **Apps → MiniPick** for an offline scan. Confirm to send game basenames and platform names to [Libretro](https://thumbnails.libretro.com/) over HTTPS. Check the clock and Wi-Fi first. The app offers a stop after each 25 attempts. No daemon or account. For large libraries use a computer.
+Open **Start → Sync covers** for an offline scan. Confirm to send game basenames and platform names to [Libretro](https://thumbnails.libretro.com/) over HTTPS. Check the clock and Wi-Fi first. The app offers a stop after each 25 attempts. The scraper needs no account. For large libraries use a computer.
 
 ```sh
 dist/minipick scan /Volumes/MIYOO

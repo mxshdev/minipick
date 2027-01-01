@@ -1,0 +1,12 @@
+version: "2"
+linters:
+  settings:
+    errcheck:
+      exclude-functions:
+        - (io.Closer).Close
+        - (*os.File).Close
+        - (*os.Root).Close
+        - (io/fs.File).Close
+        - (*archive/zip.ReadCloser).Close
+        - fmt.Fprintf
+        - fmt.Fprintln

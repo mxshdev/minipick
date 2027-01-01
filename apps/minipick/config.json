@@ -1,6 +1,6 @@
 {
   "label": "MiniPick",
-  "icon": "../../Icons/Default/app/gallery.png",
+  "icon": "icon.png",
   "launch": "launch.sh",
-  "description": "Check your library and fetch missing covers"
+  "description": "Play, save favorites and fetch covers"
 }

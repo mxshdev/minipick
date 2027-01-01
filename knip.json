@@ -1,0 +1,7 @@
+{
+  "ignoreBinaries": ["go", "gofmt", "shellcheck", "uv"],
+  "workspaces": {
+    ".": { "entry": [".commitlintrc.json"] },
+    "apps/docs": { "project": ["src/**/*.{ts,astro,mdx}"] }
+  }
+}

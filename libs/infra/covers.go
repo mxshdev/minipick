@@ -33,7 +33,7 @@ func (c *Covers) Fetch(g domain.Game) error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode == 404 {
 		return fs.ErrNotExist
 	}
@@ -56,7 +56,7 @@ func (c *Covers) Fetch(g domain.Game) error {
 	if err != nil {
 		return err
 	}
-	defer c.Root.Remove(tmp)
+	defer func() { _ = c.Root.Remove(tmp) }()
 	err = (&png.Encoder{CompressionLevel: png.BestSpeed}).Encode(file, img)
 	closeErr := file.Close()
 	if err != nil || closeErr != nil {

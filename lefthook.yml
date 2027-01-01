@@ -1,0 +1,12 @@
+pre-commit:
+  commands:
+    verify:
+      run: pnpm check
+commit-msg:
+  commands:
+    conventional:
+      run: pnpm commitlint --edit "{1}"
+pre-push:
+  commands:
+    test:
+      run: go test -race ./...

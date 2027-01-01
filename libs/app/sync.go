@@ -7,6 +7,7 @@ import (
 	"io"
 	"io/fs"
 	"path"
+	"slices"
 	"strings"
 
 	"github.com/mxshdev/minipick/libs/domain"
@@ -43,37 +44,11 @@ func Run(card fs.FS, fetch Fetch, log func(string)) (Report, error) {
 		root := path.Join("Roms", folder)
 		seen := map[string]int{}
 		var games []domain.Game
-		var files []string
-		discs := map[string]bool{}
-		err = fs.WalkDir(card, root, func(p string, d fs.DirEntry, e error) error {
-			if e != nil {
-				return e
-			}
-			name := d.Name()
-			if strings.HasPrefix(name, ".") || strings.EqualFold(name, "Imgs") || (folder == "SCUMMVM" && p != root && p != root+"/Shortcuts" && !strings.HasPrefix(p, root+"/Shortcuts/")) {
-				if d.IsDir() {
-					return fs.SkipDir
-				}
-				return nil
-			}
-			if !d.Type().IsRegular() || !s.Accept(name) {
-				return nil
-			}
-			if strings.EqualFold(path.Ext(name), ".m3u") {
-				if err := playlist(card, root, p, discs); err != nil {
-					return err
-				}
-			}
-			files = append(files, p)
-			return nil
-		})
+		files, err := Files(card, root, s)
 		if err != nil {
 			return r, err
 		}
 		for _, p := range files {
-			if discs[strings.ToLower(p)] {
-				continue
-			}
 			name := path.Base(p)
 			title := strings.TrimSuffix(name, path.Ext(name))
 			seen[strings.ToLower(title)]++
@@ -146,4 +121,32 @@ func playlist(card fs.FS, root, file string, discs map[string]bool) error {
 		}
 	}
 	return lines.Err()
+}
+
+func Files(card fs.FS, root string, s domain.System) ([]string, error) {
+	var files []string
+	discs := map[string]bool{}
+	err := fs.WalkDir(card, root, func(p string, d fs.DirEntry, e error) error {
+		if e != nil {
+			return e
+		}
+		name := d.Name()
+		if strings.HasPrefix(name, ".") || strings.EqualFold(name, "Imgs") || strings.EqualFold(name, "Snaps") || (root == "Roms/SCUMMVM" && p != root && p != root+"/Shortcuts" && !strings.HasPrefix(p, root+"/Shortcuts/")) {
+			if d.IsDir() {
+				return fs.SkipDir
+			}
+			return nil
+		}
+		if !d.Type().IsRegular() || !s.Accept(name) {
+			return nil
+		}
+		if strings.EqualFold(path.Ext(name), ".m3u") {
+			if err := playlist(card, root, p, discs); err != nil {
+				return err
+			}
+		}
+		files = append(files, p)
+		return nil
+	})
+	return slices.DeleteFunc(files, func(p string) bool { return discs[strings.ToLower(p)] }), err
 }

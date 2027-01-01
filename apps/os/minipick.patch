@@ -1,0 +1,44 @@
+diff --git a/static/build/.tmp_update/runtime.sh b/static/build/.tmp_update/runtime.sh
+index e4b38240..37e1226f 100644
+--- a/static/build/.tmp_update/runtime.sh
++++ b/static/build/.tmp_update/runtime.sh
+@@ -651,10 +651,18 @@ launch_main_ui() {
+     mainui_started=$perf_cs
+     : > "$MAINUI_START_STAMP"
+     cd $miyoodir/app
+-    PATH="$miyoodir/app:$PATH" \
+-        LD_LIBRARY_PATH="$miyoodir/lib:/config/lib:/lib" \
+-        LD_PRELOAD="$miyoodir/lib/libpadsp.so" \
+-        ./MainUI 2>&1 > /dev/null
++    # MiniPick hands games back to the standard launch and save pipeline.
++    # A failed or dismissed menu falls through to Open MainUI.
++    mini=/mnt/SDCARD/App/MiniPick
++    if [ -x "$mini/minipick" ]; then
++        GOMEMLIMIT=40MiB GOMAXPROCS=1 SSL_CERT_FILE="$mini/ca.pem" "$mini/minipick" home 2>/tmp/minipick-ui.log
++    fi
++    if [ ! -f /tmp/cmd_to_run.sh ]; then
++        PATH="$miyoodir/app:$PATH" \
++            LD_LIBRARY_PATH="$miyoodir/lib:/config/lib:/lib" \
++            LD_PRELOAD="$miyoodir/lib/libpadsp.so" \
++            ./MainUI 2>&1 > /dev/null
++    fi
+     perf_now
+     mainui_check_crash_loop $((perf_cs - mainui_started))
+     perf_end mainui_session
+diff --git a/static/dist/miyoo/app/.tmp_update/install.sh b/static/dist/miyoo/app/.tmp_update/install.sh
+index b1457c48..e89c4005 100644
+--- a/static/dist/miyoo/app/.tmp_update/install.sh
++++ b/static/dist/miyoo/app/.tmp_update/install.sh
+@@ -538,6 +538,12 @@ run_installation() {
+ 
+     install_configs $reset_configs
+ 
++    # MiniPick must move after the fresh installation resets App.
++    if [ -d /mnt/SDCARD/MiniPick ] && [ ! -e /mnt/SDCARD/App/MiniPick ]; then
++        mv /mnt/SDCARD/MiniPick/runtime.sh "$sysdir/runtime.sh" || exit 1
++        mv /mnt/SDCARD/MiniPick /mnt/SDCARD/App/MiniPick || exit 1
++    fi
++
+     # Console pictures for the carousel and the list: only the missing ones,
+     # so pictures put there by hand stay (before migration 00026 uses them).
+     sh $sysdir/script/console_pictures.sh

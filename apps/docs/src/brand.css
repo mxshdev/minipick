@@ -1,0 +1,42 @@
+:root {
+  --sl-color-accent-low: #24432d;
+  --sl-color-accent: #92df60;
+  --sl-color-accent-high: #c4fa93;
+  --sl-color-black: #10171f;
+  --sl-color-gray-6: #17212b;
+  --sl-color-gray-5: #293a48;
+  --sl-color-text-accent: #b4f77c;
+  --sl-font: system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e1f8cc;
+  --sl-color-accent: #397319;
+  --sl-color-accent-high: #203912;
+  --sl-color-text-accent: #305c17;
+  --sl-color-black: #fff;
+  --sl-color-gray-6: #f0f4eb;
+  --sl-color-gray-5: #d9e0d5;
+}
+.site-title {
+  letter-spacing: -0.04em;
+  font-weight: 850;
+}
+.hero h1 {
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+}
+.hero img {
+  border-radius: 1rem;
+  box-shadow: 0 1.5rem 4rem #0003;
+  outline: 1px solid #728dd155;
+}
+.sl-markdown-content img {
+  border-radius: 0.6rem;
+  border: 1px solid #728dd155;
+}
+.sl-markdown-content h2 {
+  letter-spacing: -0.035em;
+}
+.sl-markdown-content .card {
+  border-radius: 16px;
+}

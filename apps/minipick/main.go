@@ -19,7 +19,7 @@ func device(fetch app.Fetch) (app.Fetch, func()) {
 	closePanel := func() {
 		if panel != nil && panel.Process != nil {
 			dismiss()
-			panel.Wait()
+			_ = panel.Wait()
 			panel = nil
 		}
 	}
@@ -31,7 +31,7 @@ func device(fetch app.Fetch) (app.Fetch, func()) {
 					return app.ErrPaused
 				}
 			}
-			os.Remove("/tmp/dismiss_info_panel")
+			_ = os.Remove("/tmp/dismiss_info_panel")
 			panel = exec.Command("infoPanel", "-t", "MiniPick", "-m", fmt.Sprintf("Fetching covers %d to %d...", count+1, count+25), "--persistent")
 			if err := panel.Start(); err != nil {
 				return err
@@ -46,9 +46,20 @@ func device(fetch app.Fetch) (app.Fetch, func()) {
 	}, closePanel
 }
 
-func dismiss() { os.WriteFile("/tmp/dismiss_info_panel", nil, 0600) }
+func dismiss() { _ = os.WriteFile("/tmp/dismiss_info_panel", nil, 0600) }
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "version" {
+		fmt.Println("v" + version)
+		return
+	}
+	if len(os.Args) == 2 && (os.Args[1] == "menu" || os.Args[1] == "home") {
+		if err := menu(os.Args[1] == "home"); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	}
 	if len(os.Args) != 3 || (os.Args[1] != "scan" && os.Args[1] != "sync") {
 		fmt.Fprintln(os.Stderr, "Usage: minipick scan|sync SD_ROOT")
 		os.Exit(2)

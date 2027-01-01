@@ -1,0 +1,3 @@
+packages: ["apps/docs"]
+overrides:
+  '@astrojs/mdx': 8.1.0
