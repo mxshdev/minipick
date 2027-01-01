@@ -1,0 +1,312 @@
+# RedOnion 4.6.1 package inventory
+
+From the pinned distribution. A package can share a core. Availability does not imply full speed.
+
+
+## Emu (57)
+
+- Amstrad - CPC (CrocoDS) · `CPC` · covers
+- Arcade (MAME 2003-Plus) · `ARCADE` · covers
+- Atari - 2600 (Stella 2014) · `ATARI` · covers
+- Atari - 5200 (a5200) · `FIFTYTWOHUNDRED` · covers
+- Atari - 7800 (ProSystem) · `SEVENTYEIGHTHUNDRED` · covers
+- Atari - Lynx (Handy) · `LYNX` · covers
+- Bandai - Sufami Turbo (snes9x) · `SUFAMI`
+- Bandai - WonderSwanColor (B. Cygne) · `WS` · covers
+- Capcom - CPS1 (FB Alpha 2012 CPS-1) · `CPS1`
+- Capcom - CPS2 (FB Alpha 2012 CPS-2) · `CPS2`
+- Capcom - CPS3 (FB Alpha 2012 CPS-3) · `CPS3`
+- Clydeware - GameTank (GameTank) · `GAMETANK`
+- Coleco - ColecoVision (blueMSX) · `COLECO` · covers
+- Commodore - Amiga (PUAE 2021) · `AMIGA` · covers
+- Commodore - C64 (VICE x64) · `COMMODORE` · covers
+- Commodore - VIC-20 (VICE xvic) · `VIC20`
+- Fairchild - ChannelF (FreeChaF) · `FAIRCHILD`
+- GCE - Vectrex (vecx) · `VECTREX` · covers
+- Magnavox - Odyssey2 (O2EM) · `ODYSSEY`
+- Mattel - Intellivision (FreeIntv) · `INTELLIVISION` · covers
+- Mega Duck (SameDuck) · `MEGADUCK`
+- Microsoft - DOS (DOSBox-Pure) · `DOS` · covers
+- Microsoft - MSX (blueMSX) · `MSX` · covers
+- NEC - SuperGrafx (Beetle SuperGrafx) · `SGFX`
+- NEC - TurboGrafx CD (Beetle PCE FAST) · `PCECD` · covers
+- NEC - TurboGrafx-16 (Beetle PCE FAST) · `PCE` · covers
+- Nintendo - DS (Drastic) · `NDS` · covers
+- Nintendo - DS (dsfast for DraStic)
+- Nintendo - Famicom Disk Syst. (FCEUmm) · `FDS` · covers
+- Nintendo - GBA (gpSP) · `GBA` · covers
+- Nintendo - Game & Watch (gw) · `GW`
+- Nintendo - Game Boy (Gambatte) · `GB` · covers
+- Nintendo - Game Boy Color (Gambatte) · `GBC` · covers
+- Nintendo - NES (FCEUmm) · `FC` · covers
+- Nintendo - Pokemon Mini (PokeMini) · `POKE` · covers
+- Nintendo - SNES (Beetle Supafaust) · `SFC` · covers
+- Nintendo - Satellaview (Snes9x) · `SATELLAVIEW`
+- Nintendo - Super Game Boy (mGBA) · `SGB`
+- Nintendo - Virtual Boy (Beetle VB) · `VB` · covers
+- PICO-8 (Fake8) · `PICO`
+- Phillips - Videopac+ (O2EM) · `VIDEOPAC`
+- Ports Collection · `PORTS`
+- SCUMM (ScummVM) · `SCUMMVM` · covers
+- SNK - Neo Geo (fbalpha2012 neogeo) · `NEOGEO` · covers
+- SNK - Neo Geo CD (NeoCD) · `NEOCD` · covers
+- SNK - Neo Geo Pocket Color (B. NeoPop) · `NGP` · covers
+- Sega - 32X (PicoDrive) · `THIRTYTWOX` · covers
+- Sega - CD (PicoDrive) · `SEGACD` · covers
+- Sega - Game Gear (PicoDrive) · `GG` · covers
+- Sega - Genesis (PicoDrive) · `MD` · covers
+- Sega - Master System (PicoDrive) · `MS` · covers
+- Sega - SG-1000 (Gearsystem) · `SEGASGONE`
+- Sega - Saturn (Yabadabadoo) · `SATURN` · covers
+- Sinclair - ZX Spectrum (Fuse) · `ZXS` · covers
+- Sony - PlayStation (PCSX ReARMed) · `PS` · covers
+- TIC-80 (TIC-80) · `TIC` · covers
+- Watara - Supervision (Potator) · `SUPERVISION`
+
+## RApp (75)
+
+- .Arcade (Final Burn Alpha)
+- .Arcade (MAME 2003)
+- .Java - J2ME (SquirrelJME)
+- .Microsoft - MSX (blueMSX)
+- 3DO (Opera)
+- Amstrad - CPC (Caprice32)
+- Arcade (AdvanceMame)
+- Arcade (FB Alpha 2012)
+- Arcade (Final Burn Neo)
+- Arcade (M.B.A-mini)
+- Arcade (MAME 2000)
+- Arcade (MAME 2003-xtreme)
+- Arcade - LaserDisk (Daphne)
+- Arduboy (Arduous)
+- Atari - 5200 (atari800)
+- Atari - 800 (atari800)
+- Atari - Jaguar (Virtual Jaguar)
+- Atari - Lynx (Mednafen Lynx)
+- Atari - ST (hatari)
+- BK - 0010 (BK)
+- Commodore - Amiga (PUAE 2021 xtreme)
+- Commodore - Amiga (uae4arm)
+- Commodore - Amiga CD32 (uae4arm)
+- Commodore - C64 (Frodo)
+- Commodore - Sharp X1 (x1)
+- Game Music Emu (GME)
+- Game engine - ChaiLove (ChaiLove)
+- Game engine - EasyRPG (EasyRPG)
+- Game engine - LÖVE (Lutro)
+- Game engine - LowRes NX (LowRes NX)
+- Game engine - MicroW8 (Uw8)
+- Game engine - Open Beats of Rage
+- Game engine - PuzzleScript (PuzzleScript)
+- Microsoft - DOS (DOSBox-Pure 0.9.7)
+- Microsoft - MSX (fMSX)
+- NEC - PC-8000 (Quasi88)
+- NEC - PC-98 (Neko Project II Kai)
+- NEC - PC-98 (Neko Project II)
+- NEC - PC-FX (Mednafen PC-FX)
+- NEC - TurboGrafx-16 (Beetle PCE)
+- Nintendo - GB (Gearboy)
+- Nintendo - GB (TGB Dual)
+- Nintendo - GBA (Mednafen GBA)
+- Nintendo - GBA (Meteor)
+- Nintendo - GBA (VBA Next)
+- Nintendo - GBA (VBA-M)
+- Nintendo - GBC (Gearboy)
+- Nintendo - GBC (TGB Dual)
+- Nintendo - NES (Nestopia)
+- Nintendo - SNES (ChimeraSNES)
+- Nintendo - SNES (Snes9x 2002)
+- Nintendo - SNES (Snes9x 2005 Plus)
+- Nintendo - SNES (Snes9x 2005)
+- Nintendo - SNES (Snes9x 2010)
+- Nintendo - SNES (Snes9x)
+- PICO-8 (Fake8 standalone)
+- PICO-8 (PICO-8 standalone)
+- Palm OS - m515 (mu)
+- SCUMM (ScummVM standalone)
+- SNK - Neo Geo (GnGeo)
+- Sega - Game Gear (Gearsystem)
+- Sega - Game Gear (Genesis Plus GX)
+- Sega - Genesis (Genesis Plus GX)
+- Sega - Master System (Gearsystem)
+- Sega - Master System (Genesis Plus GX)
+- Sega - Roms Hacks (Genesis Plus GX)
+- Sega - Sega CD (Genesis Plus GX)
+- Sega - Visual Memory Unit (VeMUlator)
+- Sharp - X68000 (PX68k)
+- Sinclair - ZX81 (81)
+- Sony - PlayStation (PCSX standalone)
+- Sony - PlayStation (SwanStation)
+- Texas Instruments TI-83 (Numero)
+- Thomson - MOTO (Theodore)
+- Uzebox (Uzem)
+
+## App (31)
+
+- 240p Test Suite (Screen test patterns)
+- Activity Tracker
+- AdvanceMENU (Alternative frontend)
+- AudioTune
+- Backup (Saves and settings)
+- Button Lab
+- Clock (Set emulated time)
+- DisplayCal
+- Ebook Reader (PixelReader)
+- Expert (Shortcut)
+- File Explorer (DinguxCommander)
+- Gallery (Screenshot viewer)
+- GameSwitcher (Shortcut)
+- Guest Mode
+- Kids Mode
+- MiniCinema
+- Mixtape
+- Music Player (GMU)
+- PDF Reader (Green)
+- Quick Guide
+- Random Game
+- RedAmp
+- RedOnion Battery Monitor
+- RedOnion OTA update
+- RetroArch (Shortcut)
+- SD Card Doctor
+- Search (Find your games)
+- Terminal (Developer tool)
+- ThemeSwitcher
+- Tweaks
+- Video Player (FFplay)
+
+## Themes
+
+- 3DS mini by MarsTaco
+- Analogue Blanche by Aemiii91
+- Analogue by Aemiii91
+- CyberOnion (2-pack) by Aemiii91
+- GBMini by Kitsuvi
+- Hippo Stock
+- M by tenlevels
+- NanoSwitch (2-pack) by Amdy
+- ONION PS (4-pack) by hanessh4
+- Onion Boy DX by PixelShift
+- Onion Boy by PixelShift + Jeltron
+- Onionboy HD by Jeltron
+- Oransje by evolve
+- PAC-MIYOO by tenlevels
+- RPO by TheDewd
+- RetroRama by TooGeekCreations
+- Silky by DiMo
+- Super Onion Entertainment System by TheDewd
+- System 9 by injekim
+- TechDweeb by TechDweeb
+
+## RetroArch cores
+
+- 2048_libretro.so
+- 81_libretro.so
+- a5200_libretro.so
+- arduous_libretro.so
+- atari800_libretro.so
+- bk_libretro.so
+- bluemsx_libretro.so
+- cannonball_libretro.so
+- cap32_libretro.so
+- chailove_libretro.so
+- chimerasnes_libretro.so
+- crocods_libretro.so
+- daphne_libretro.so
+- dinothawr_libretro.so
+- dosbox_pure_0.9.7_libretro.so
+- dosbox_pure_libretro.so
+- easyrpg_libretro.so
+- ecwolf_libretro.so
+- fake08_libretro.so
+- fbalpha2012_cps1_libretro.so
+- fbalpha2012_cps2_libretro.so
+- fbalpha2012_cps3_libretro.so
+- fbalpha2012_libretro.so
+- fbalpha2012_neogeo_libretro.so
+- fbneo_libretro.so
+- fceumm_libretro.so
+- fmsx_libretro.so
+- freechaf_libretro.so
+- freeintv_libretro.so
+- frodo_libretro.so
+- fuse_libretro.so
+- gambatte_libretro.so
+- gearboy_libretro.so
+- gearsystem_libretro.so
+- genesis_plus_gx_libretro.so
+- gme_libretro.so
+- gong_libretro.so
+- gpsp_libretro.so
+- gw_libretro.so
+- handy_libretro.so
+- hatari_libretro.so
+- km_duckswanstation_xtreme_amped_libretro.so
+- km_mame2003_xtreme_libretro.so
+- km_puae_xtreme_amped_libretro.so
+- km_superbroswar_libretro.so
+- lowresnx_libretro.so
+- lutro_libretro.so
+- mame2000_libretro.so
+- mame2003_plus_libretro.so
+- mba_mini_libretro.so
+- mednafen_gba_libretro.so
+- mednafen_lynx_libretro.so
+- mednafen_ngp_libretro.so
+- mednafen_pce_fast_libretro.so
+- mednafen_pce_libretro.so
+- mednafen_pcfx_libretro.so
+- mednafen_supafaust_libretro.so
+- mednafen_supergrafx_libretro.so
+- mednafen_vb_libretro.so
+- mednafen_wswan_libretro.so
+- meteor_libretro.so
+- mgba_libretro.so
+- mrboom_libretro.so
+- mu_libretro.so
+- nekop2_libretro.so
+- neocd_libretro.so
+- nestopia_libretro.so
+- np2kai_libretro.so
+- numero_libretro.so
+- nxengine_libretro.so
+- o2em_libretro.so
+- opera_libretro.so
+- pcsx_rearmed_libretro.so
+- picodrive_libretro.so
+- pokemini_libretro.so
+- potator_libretro.so
+- prboom_libretro.so
+- prosystem_libretro.so
+- puae2021_libretro.so
+- puae_libretro.so
+- puzzlescript_libretro.so
+- px68k_libretro.so
+- quasi88_libretro.so
+- reminiscence_libretro.so
+- retro8_libretro.so
+- sameduck_libretro.so
+- scummvm_libretro.so
+- snes9x2002_libretro.so
+- snes9x2005_libretro.so
+- snes9x2005_plus_libretro.so
+- snes9x2010_libretro.so
+- snes9x_libretro.so
+- squirreljme_libretro.so
+- stella2014_libretro.so
+- tgbdual_libretro.so
+- theodore_libretro.so
+- tic80_libretro.so
+- tyrquake_libretro.so
+- uae4arm_libretro.so
+- uw8_libretro.so
+- uzem_libretro.so
+- vba_next_libretro.so
+- vbam_libretro.so
+- vecx_libretro.so
+- vemulator_libretro.so
+- vice_x64_libretro.so
+- vice_xvic_libretro.so
+- virtualjaguar_libretro.so
+- x1_libretro.so
+- xrick_libretro.so
